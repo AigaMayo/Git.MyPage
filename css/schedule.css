@@ -56,7 +56,7 @@ a:focus-visible {
 
 .back-link {
     color: var(--muted);
-    font-size: 12px;
+    font-size: inherit;
     text-decoration: none;
 }
 
