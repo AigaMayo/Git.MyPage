@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="小倉への予約フォームと、予定の空き状況を確認できるカレンダーです。">
+    <meta name="color-scheme" content="light">
+    <title>おぐらのよてい | Schedule</title>
+    <link rel="stylesheet" href="css/schedule.css">
+</head>
+<body>
+    <div class="page">
+        <header class="topline">
+            <a class="brand" href="index.html">KaiOgura<span>.</span></a>
+            <a class="back-link" href="index.html">← ホームへ</a>
+        </header>
+        <main>
+            <div class="heading">
+                <div>
+                    <p class="eyebrow" lang="en">SCHEDULE / AVAILABILITY</p>
+                    <h1>おぐらのよてい</h1>
+                    <p class="intro">こちらからMTGの予約・予定の空き状況をご確認いただけます。</p>
+                </div>
+                <a class="open-link" href="https://calendar.google.com/calendar/embed?src=multiple.system.manager%40gmail.com&amp;src=ogura.kai.s3%40gmail.com&amp;src=ogura.kai.s3%40dc.tohoku.ac.jp&amp;ctz=Asia%2FTokyo&amp;mode=WEEK" target="_blank" rel="noopener noreferrer">大きく開く（別タブ）<span aria-hidden="true">↗</span></a>
+            </div>
+            <section class="booking-section" aria-labelledby="booking-heading">
+                <div class="heading">
+                    <div>
+                        <h2 id="booking-heading">MTG予約</h2>
+                        <p class="intro">ご希望の日時を選んで、MTGを予約いただけます。</p>
+                    </div>
+                    <a class="open-link" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1c1CycBFYuW0682C2KuDQ1O3jad3_nKEAN-4F9Lhj_NhU6EoSXtIqYOT0qaYXOjq559dYMgOcY?gv=true" target="_blank" rel="noopener noreferrer">予約フォームを別タブで開く<span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="calendar-card">
+                    <!-- Google Calendar Appointment Scheduling begin -->
+                    <iframe class="booking-frame" title="小倉の予約フォーム（Google カレンダー）" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1c1CycBFYuW0682C2KuDQ1O3jad3_nKEAN-4F9Lhj_NhU6EoSXtIqYOT0qaYXOjq559dYMgOcY?gv=true" width="100%" height="600"></iframe>
+                    <!-- end Google Calendar Appointment Scheduling -->
+                </div>
+                <p class="footnote">フォームが表示されない場合は「予約フォームを別タブで開く」からご予約ください。</p>
+            </section>
+            <h2 class="availability-heading">予定の空き状況</h2>
+            <p class="availability-intro">こちらのカレンダーは予定の有無のみを表示しています。</p>
+            <section class="calendar-card" aria-label="予定の空き状況">
+                <div class="calendar-toolbar">
+                    <span class="calendar-label">空き状況カレンダー</span>
+                    <span class="timezone">日本時間 · JST (UTC+9)</span>
+                </div>
+                <div class="calendar-wrapper">
+                    <iframe title="小倉の予定の空き状況（日本時間）" src="https://calendar.google.com/calendar/embed?src=multiple.system.manager%40gmail.com&amp;src=ogura.kai.s3%40gmail.com&amp;src=ogura.kai.s3%40dc.tohoku.ac.jp&amp;ctz=Asia%2FTokyo&amp;mode=WEEK"></iframe>
+                </div>
+            </section>
+            <p class="footnote">カレンダーが表示されない場合は「大きく開く」からご確認ください。</p>
+        </main>
+        <footer><span>© AigaMayo.Git</span><span lang="en">Schedule & availability</span></footer>
+    </div>
+</body>
+</html>

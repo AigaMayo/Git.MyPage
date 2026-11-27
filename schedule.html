@@ -7,6 +7,73 @@
     <meta name="color-scheme" content="light">
     <title>おぐらのよてい | Schedule</title>
     <link rel="stylesheet" href="css/schedule.css">
+
+    <style>
+        .location-section { margin: 0 0 42px; }
+        .location-section > .intro { margin: 6px 0 16px; }
+        .location-toolbar { flex-wrap: wrap; padding: 12px 16px; }
+        .location-month { margin: 0; font-size: 17px; font-weight: 600; }
+        .location-nav { display: flex; gap: 6px; }
+        .location-nav button {
+            padding: 5px 9px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--surface);
+            color: var(--accent);
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .location-nav button:hover { background: #edf3ed; }
+        .location-nav button:focus-visible { outline: 2px solid var(--accent); }
+        .location-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+        .location-table th { background: #f5f7f3; font-size: 12px; font-weight: 500; }
+        .location-table td { height: 83px; padding: 5px; vertical-align: top; }
+        .location-table td, .location-table th { border: 1px solid var(--border); }
+        .location-table tr > :first-child { border-left: 0; }
+        .location-table tr > :last-child { border-right: 0; }
+        .location-table tbody tr:last-child td { border-bottom: 0; }
+        .location-table td:empty { background: #f5f7f3; }
+        .location-day { display: block; font-size: 12px; font-weight: 600; }
+        .location-table [aria-current="date"] { background: #f0f6ef; }
+        .location-slot {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            margin-top: 2px;
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+        .location-slot--empty, .location-period { color: var(--muted); }
+        .location-period { flex-shrink: 0; font-size: .85em; }
+        .location-places { display: flex; flex-wrap: wrap; gap: 2px; min-width: 0; }
+        .location-place {
+            max-width: 100%;
+            padding: 1px 4px;
+            border-radius: 4px;
+            background: var(--location-color, #e6f0e8);
+        }
+        @media (max-width: 640px) {
+            .location-table td { height: 89px; padding: 3px 2px; }
+            .location-slot { flex-direction: column; align-items: stretch; gap: 0; font-size: 11px; }
+            .location-place { padding-inline: 2px; }
+        }
+        .google-calendar-card {
+            border-color: #c9d9cc;
+            background: #edf3ed;
+        }
+        .google-calendar-card .calendar-toolbar {
+            border-color: #d5e2d7;
+        }
+        .google-calendar-card .booking-frame,
+        .google-calendar-card .calendar-wrapper iframe {
+            border: 1px solid #d5e2d7;
+            border-radius: 8px;
+        }
+        .google-calendar-link { background: #edf3ed; border-color: #c9d9cc; }
+        .google-calendar-link:hover { background: #e2ede3; }
+    </style>
 </head>
 <body>
     <div class="page">
@@ -18,40 +85,172 @@
             <div class="heading">
                 <div>
                     <p class="eyebrow" lang="en">SCHEDULE / AVAILABILITY</p>
-                    <h1>おぐらのよてい</h1>
-                    <p class="intro">こちらからMTGの予約・予定の空き状況をご確認いただけます。</p>
+                    <h1>予定</h1>
+                    <p class="intro">滞在場所、MTG予約、予定です。</p>
                 </div>
-                <a class="open-link" href="https://calendar.google.com/calendar/embed?src=multiple.system.manager%40gmail.com&amp;src=ogura.kai.s3%40gmail.com&amp;src=ogura.kai.s3%40dc.tohoku.ac.jp&amp;ctz=Asia%2FTokyo&amp;mode=WEEK" target="_blank" rel="noopener noreferrer">大きく開く（別タブ）<span aria-hidden="true">↗</span></a>
+
             </div>
+
+            <section class="location-section" aria-labelledby="location-heading">
+                <h2 id="location-heading">滞在地</h2>
+                <div class="calendar-card">
+                    <div class="calendar-toolbar location-toolbar">
+                        <h3 class="location-month" id="location-month" aria-live="polite">滞在予定</h3>
+                        <div class="location-nav" aria-label="表示する月">
+                            <button type="button" id="location-prev" aria-label="前の月">← 前月</button>
+                            <button type="button" id="location-today">今月</button>
+                            <button type="button" id="location-next" aria-label="次の月">翌月 →</button>
+                        </div>
+                    </div>
+                    <table class="location-table" aria-labelledby="location-month">
+                        <thead>
+                            <tr>
+                                <th scope="col">日</th><th scope="col">月</th><th scope="col">火</th>
+                                <th scope="col">水</th><th scope="col">木</th><th scope="col">金</th>
+                                <th scope="col">土</th>
+                            </tr>
+                        </thead>
+                        <tbody id="location-days"></tbody>
+                    </table>
+                    <noscript>カレンダーの表示には JavaScript を有効にしてください。</noscript>
+                </div>
+                <p class="footnote">「—」のスロットの大半は仙台（2026/05-07はヘルシンキ），又は未定の時間帯です．</p>
+            </section>
             <section class="booking-section" aria-labelledby="booking-heading">
                 <div class="heading">
                     <div>
-                        <h2 id="booking-heading">MTG予約</h2>
-                        <p class="intro">ご希望の日時を選んで、MTGを予約いただけます。</p>
+                        <h2 id="booking-heading">オンラインMTG予約</h2>
+                        <p class="intro">新規のオンラインMTGを入れられます。滞在地によればオフラインMTGも可能です。</p>
                     </div>
-                    <a class="open-link" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1c1CycBFYuW0682C2KuDQ1O3jad3_nKEAN-4F9Lhj_NhU6EoSXtIqYOT0qaYXOjq559dYMgOcY?gv=true" target="_blank" rel="noopener noreferrer">予約フォームを別タブで開く<span aria-hidden="true">↗</span></a>
+                    <a class="open-link google-calendar-link" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1c1CycBFYuW0682C2KuDQ1O3jad3_nKEAN-4F9Lhj_NhU6EoSXtIqYOT0qaYXOjq559dYMgOcY?gv=true" target="_blank" rel="noopener noreferrer">予約フォームを別タブで開く<span aria-hidden="true">↗</span></a>
                 </div>
-                <div class="calendar-card">
+                <div class="calendar-card google-calendar-card calendar-wrapper">
                     <!-- Google Calendar Appointment Scheduling begin -->
                     <iframe class="booking-frame" title="小倉の予約フォーム（Google カレンダー）" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1c1CycBFYuW0682C2KuDQ1O3jad3_nKEAN-4F9Lhj_NhU6EoSXtIqYOT0qaYXOjq559dYMgOcY?gv=true" width="100%" height="600"></iframe>
                     <!-- end Google Calendar Appointment Scheduling -->
                 </div>
                 <p class="footnote">フォームが表示されない場合は「予約フォームを別タブで開く」からご予約ください。</p>
             </section>
-            <h2 class="availability-heading">予定の空き状況</h2>
-            <p class="availability-intro">こちらのカレンダーは予定の有無のみを表示しています。</p>
-            <section class="calendar-card" aria-label="予定の空き状況">
+            <div class="heading">
+                <div>
+                    <h2 class="availability-heading">予定の空き状況</h2>
+                    <p class="intro">こちらのカレンダーは予定の有無のみを表示しています。</p>
+                </div>
+                <a class="open-link google-calendar-link" href="https://calendar.google.com/calendar/embed?src=multiple.system.manager%40gmail.com&amp;color=%237CB342&amp;src=ogura.kai.s3%40gmail.com&amp;color=%237CB342&amp;src=ogura.kai.s3%40dc.tohoku.ac.jp&amp;color=%237CB342&amp;ctz=Asia%2FTokyo&amp;mode=WEEK" target="_blank" rel="noopener noreferrer">大きく開く（別タブ）<span aria-hidden="true">↗</span></a>
+            </div>
+            <section class="calendar-card google-calendar-card" aria-label="予定の空き状況">
                 <div class="calendar-toolbar">
                     <span class="calendar-label">空き状況カレンダー</span>
                     <span class="timezone">日本時間 · JST (UTC+9)</span>
                 </div>
                 <div class="calendar-wrapper">
-                    <iframe title="小倉の予定の空き状況（日本時間）" src="https://calendar.google.com/calendar/embed?src=multiple.system.manager%40gmail.com&amp;src=ogura.kai.s3%40gmail.com&amp;src=ogura.kai.s3%40dc.tohoku.ac.jp&amp;ctz=Asia%2FTokyo&amp;mode=WEEK"></iframe>
+                    <iframe title="小倉の予定の空き状況（日本時間）" src="https://calendar.google.com/calendar/embed?src=multiple.system.manager%40gmail.com&amp;color=%237CB342&amp;src=ogura.kai.s3%40gmail.com&amp;color=%237CB342&amp;src=ogura.kai.s3%40dc.tohoku.ac.jp&amp;color=%237CB342&amp;ctz=Asia%2FTokyo&amp;mode=WEEK"></iframe>
                 </div>
             </section>
             <p class="footnote">カレンダーが表示されない場合は「大きく開く」からご確認ください。</p>
         </main>
         <footer><span>© AigaMayo.Git</span><span lang="en">Schedule & availability</span></footer>
     </div>
+
+    <script src="js/location-data.js"></script>
+    <script>
+        const locationPalette = [
+            "#e5edf5", "#f4e9dc", "#eee8f4", "#f4e6e8",
+            "#f0edd9", "#dfefed", "#ece8e3", "#eadff0"
+        ];
+        const locationColors = new Map();
+        const usedColors = new Set();
+        const splitPlaces = (value = "") => value.split(/[，、,]/).map(place => place.trim()).filter(Boolean);
+        const places = new Set(Object.values(locationPlans).flatMap(Object.values).flatMap(splitPlaces));
+
+        for (const place of [...places].sort()) {
+            if (place === "仙台") continue;
+            let hash = 0;
+            for (const character of place) {
+                hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
+            }
+            let index = hash % locationPalette.length;
+            while (usedColors.size < locationPalette.length && usedColors.has(index)) {
+                index = (index + 1) % locationPalette.length;
+            }
+            usedColors.add(index);
+            locationColors.set(place, locationPalette[index]);
+        }
+
+        const tokyoDateParts = new Intl.DateTimeFormat("ja-JP", {
+            timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric"
+        }).formatToParts(new Date());
+        const tokyoDate = Object.fromEntries(tokyoDateParts.map(({ type, value }) => [type, Number(value)]));
+        let visibleMonth = new Date(Date.UTC(tokyoDate.year, tokyoDate.month - 1, 1));
+        const monthHeading = document.getElementById("location-month");
+        const daysBody = document.getElementById("location-days");
+        const twoDigits = value => String(value).padStart(2, "0");
+
+        function renderLocations() {
+            const year = visibleMonth.getUTCFullYear();
+            const month = visibleMonth.getUTCMonth() + 1;
+            const firstWeekday = visibleMonth.getUTCDay();
+            const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+            const rows = document.createDocumentFragment();
+            monthHeading.textContent = year + "年" + month + "月";
+
+            for (let offset = 0; offset < firstWeekday + daysInMonth; offset += 7) {
+                const row = document.createElement("tr");
+                for (let weekday = 0; weekday < 7; weekday++) {
+                    const cell = row.insertCell();
+                    const day = offset + weekday - firstWeekday + 1;
+                    if (day < 1 || day > daysInMonth) continue;
+
+                    const dateKey = [year, twoDigits(month), twoDigits(day)].join("-");
+                    const dateLabel = document.createElement("time");
+                    dateLabel.className = "location-day";
+                    dateLabel.dateTime = dateKey;
+                    dateLabel.textContent = day;
+                    cell.append(dateLabel);
+
+                    if (year === tokyoDate.year && month === tokyoDate.month && day === tokyoDate.day) {
+                        cell.setAttribute("aria-current", "date");
+                    }
+
+                    for (const period of ["AM", "PM"]) {
+                        const placesForPeriod = splitPlaces(locationPlans[dateKey]?.[period]);
+                        const slot = document.createElement("div");
+                        slot.className = placesForPeriod.length ? "location-slot" : "location-slot location-slot--empty";
+                        const label = document.createElement("span");
+                        label.className = "location-period";
+                        label.textContent = period;
+                        const placeList = document.createElement("div");
+                        placeList.className = "location-places";
+                        if (!placesForPeriod.length) placeList.textContent = "—";
+                        for (const place of placesForPeriod) {
+                            const badge = document.createElement("span");
+                            badge.className = "location-place";
+                            badge.textContent = place;
+                            const color = locationColors.get(place);
+                            if (color) badge.style.setProperty("--location-color", color);
+                            placeList.append(badge);
+                        }
+                        slot.append(label, placeList);
+                        cell.append(slot);
+                    }
+                }
+                rows.append(row);
+            }
+            daysBody.replaceChildren(rows);
+        }
+
+        function changeMonth(offset) {
+            visibleMonth.setUTCMonth(visibleMonth.getUTCMonth() + offset);
+            renderLocations();
+        }
+
+        document.getElementById("location-prev").addEventListener("click", () => changeMonth(-1));
+        document.getElementById("location-next").addEventListener("click", () => changeMonth(1));
+        document.getElementById("location-today").addEventListener("click", () => {
+            visibleMonth = new Date(Date.UTC(tokyoDate.year, tokyoDate.month - 1, 1));
+            renderLocations();
+        });
+        renderLocations();
+    </script>
 </body>
 </html>
