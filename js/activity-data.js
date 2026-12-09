@@ -33,6 +33,23 @@ window.activityCategories = {
 
 window.activityRecords = [
   {
+    "date": "2026-11-19",
+    "category": "event",
+    "text": {
+      "ja": "日本機械学会マイクロ・ナノ工学部門主催の第17回マイクロ・ナノ工学シンポジウムに参加しました。",
+      "en": "Participated in the 17th Micro-Nano Engineering Symposium organized by the Micro-Nano Engineering Division of the Japan Society of Mechanical Engineers."
+    },
+    "links": [
+      {
+        "href": "https://www.jsme.or.jp/conference/mnm2026/index.html",
+        "label": {
+          "ja": "マイクロ・ナノ工学シンポジウムHP",
+          "en": "Micro-Nano Engineering Symposium website"
+        }
+      }
+    ]
+  },
+  {
     "date": "2026-11-02",
     "category": "event",
     "text": {
@@ -45,23 +62,6 @@ window.activityRecords = [
         "label": {
           "ja": "IEEE Inertial 2027 Website",
           "en": "IEEE Inertial 2027 website"
-        }
-      }
-    ]
-  },
-  {
-    "date": "2026-08-28",
-    "category": "event",
-    "text": {
-      "ja": "2026/11開催の日本機械学会第17回マイクロ・ナノ工学シンポジウムにて学会発表いたします",
-      "en": "Scheduled to present at the 17th Micro-Nano Engineering Symposium of the Japan Society of Mechanical Engineers in November 2026."
-    },
-    "links": [
-      {
-        "href": "https://www.jsme.or.jp/conference/mnm2026/index.html",
-        "label": {
-          "ja": "マイクロ・ナノ工学シンポジウムHP",
-          "en": "Micro-Nano Engineering Symposium website"
         }
       }
     ]
